@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Buddy - ReadWise Pro</title>
+
+    <link rel="stylesheet" href="buddy.css" />
+    <!-- We'll create this -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .snowflake {
+        position: fixed;
+        top: -10px;
+        font-size: 1rem;
+        opacity: 0.8;
+        color: #6ec6ff;
+        pointer-events: none;
+        z-index: 9999;
+        user-select: none;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10px) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.8;
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container buddy-page">
+      <header class="buddy-header">
+        <h1><i class="fas fa-robot"></i> Study Buddy</h1>
+        <button class="theme-toggle-btn" id="theme-toggle">
+          <i class="fas fa-palette"></i>
+          <span>Change Theme</span>
+        </button>
+        <button class="settings-btn" id="buddy-settings">
+          <i class="fas fa-cog"></i>
+        </button>
+      </header>
+
+      <main class="buddy-main">
+        <div class="buddy-left">
+          <div class="buddy-avatar-container">
+            <div class="buddy-avatar" id="buddy-avatar">
+              <div class="buddy-face">
+                <div class="buddy-eyes">
+                  <div class="buddy-eye left"></div>
+                  <div class="buddy-eye right"></div>
+                </div>
+                <div class="buddy-mouth"></div>
+              </div>
+              <div class="buddy-status-indicator"></div>
+              <div class="buddy-glow"></div>
+            </div>
+
+            <div class="buddy-info">
+              <h2 id="buddy-name">Lexi</h2>
+              <div class="buddy-title" id="buddy-title">Learning Companion</div>
+
+              <div class="mood-display">
+                <div class="mood-label">
+                  <span id="buddy-mood">Curious</span>
+                  <span class="mood-emoji" id="mood-emoji">🤔</span>
+                </div>
+                <div class="mood-meter">
+                  <div class="mood-fill" id="mood-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="buddy-stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">📚</div>
+              <div class="stat-content">
+                <div class="stat-value" id="buddy-sessions">0</div>
+                <div class="stat-label">Learning Sessions</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">🔥</div>
+              <div class="stat-content">
+                <div class="stat-value" id="buddy-streak">0</div>
+                <div class="stat-label">Day Streak</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">💡</div>
+              <div class="stat-content">
+                <div class="stat-value" id="buddy-insights">0</div>
+                <div class="stat-label">Insights Shared</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">🎯</div>
+              <div class="stat-content">
+                <div class="stat-value" id="buddy-goals">3/5</div>
+                <div class="stat-label">Weekly Goals</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-actions-panel">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions-grid">
+              <button class="quick-action" data-action="daily-checkin">
+                <i class="fas fa-sun"></i>
+                <span>Daily Check-in</span>
+              </button>
+              <button class="quick-action" data-action="progress">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress Report</span>
+              </button>
+              <button class="quick-action" data-action="celebrate">
+                <i class="fas fa-trophy"></i>
+                <span>Celebrate</span>
+              </button>
+              <button class="quick-action" data-action="reset">
+                <i class="fas fa-redo"></i>
+                <span>Reset Buddy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="buddy-right">
+          <div class="chat-header">
+            <h3><i class="fas fa-comments"></i> Chat with Lexi</h3>
+            <div class="chat-controls">
+              <button class="chat-control" id="clear-chat" title="Clear Chat">
+                <i class="fas fa-trash"></i>
+              </button>
+              <button class="chat-control" id="toggle-tts" title="Toggle TTS">
+                <i class="fas fa-volume-up"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+              <!-- Messages will be added here -->
+              <div class="message buddy-message">
+                <div class="message-avatar">L</div>
+                <div class="message-content">
+                  <div class="message-text">
+                    Hello! I'm Lexi, your Study Buddy! I'm here to help you
+                    learn better and stay motivated. How can I assist you today?
+                  </div>
+                  <div class="message-time">Just now</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="suggested-prompts">
+              <h4>Try asking:</h4>
+              <div class="prompts-grid">
+                <button
+                  class="prompt-btn"
+                  data-prompt="Explain the text I just read"
+                >
+                  Explain this text
+                </button>
+                <button
+                  class="prompt-btn"
+                  data-prompt="Give me a quiz about what I learned"
+                >
+                  Quiz me
+                </button>
+                <button
+                  class="prompt-btn"
+                  data-prompt="Motivate me to keep learning"
+                >
+                  Motivate me
+                </button>
+                <button
+                  class="prompt-btn"
+                  data-prompt="What should I learn next?"
+                >
+                  What's next?
+                </button>
+              </div>
+            </div>
+
+            <div class="chat-input-area">
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="buddy-input"
+                  placeholder="Ask your study buddy..."
+                  maxlength="500"
+                />
+                <div class="input-controls">
+
+                  <button
+                    class="input-btn send-btn"
+                    id="send-btn"
+                    title="Send Message"
+                  >
+                    <i class="fas fa-paper-plane"></i>
+                  </button>
+                </div>
+              </div>
+              <!-- <div class="input-hint">
+                <i class="fas fa-info-circle"></i>
+                Press Enter to send • Shift+Enter for new line
+              </div> -->
+            </div>
+          </div>
+        </div>
+        <button class="back-btn" id="back-to-main">
+          <i class="fas fa-arrow-left"></i>
+          Back to App
+        </button>
+      </main>
+
+      <footer class="buddy-footer">
+        <div class="footer-info">
+          <div class="last-active">
+            <i class="fas fa-clock"></i>
+            Last active: <span id="last-active">Just now</span>
+          </div>
+          <div class="connection-status">
+            <i class="fas fa-wifi"></i>
+            <span>Connected</span>
+          </div>
+        </div>
+
+        <button class="export-chat-btn" id="export-chat">
+          <i class="fas fa-download"></i>
+          Export Chat
+        </button>
+      </footer>
+
+      <div
+        id="theme-modal"
+        class="modal"
+        style="
+          display: none;
+          position: fixed;
+          z-index: 1000;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.5);
+        "
+      >
+        <div
+          class="modal-content glass-card"
+          style="max-width: 400px; margin: 100px auto"
+        >
+          <div
+            class="modal-header"
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 20px;
+            "
+          >
+            <h3 style="color: var(--primary-light); margin: 0">
+              <i class="fas fa-palette"></i> Choose Theme
+            </h3>
+            <button id="close-theme-modal">&times;</button>
+          </div>
+
+          <div class="theme-options">
+            <div class="theme-option" data-theme="dark">
+              <div class="theme-preview dark"></div>
+              <span>Dark </span>
+            </div>
+            <div class="theme-option" data-theme="light">
+              <div class="theme-preview light"></div>
+              <span>Light</span>
+            </div>
+            <div class="theme-option" data-theme="snow">
+              <div class="theme-preview snow"></div>
+              <span>Snow </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="confetti-container"></div>
+
+    <script src="buddy.js"></script>
+  </body>
+</html>
